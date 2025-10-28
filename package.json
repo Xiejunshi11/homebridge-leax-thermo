@@ -1,0 +1,44 @@
+{
+  "name": "homebridge-leax-thermo",
+  "version": "1.1.1",
+  "description": "LEAX 温控面板 (6208U / 1008U / 1008UM) 的 HomeBridge 插件（通过 TCP 串口服务器 RS485）",
+  "displayName": "LEAX Thermostat （LEAX 温控）",
+  "main": "index.js",
+  "keywords": [
+    "homebridge-plugin",
+    "homebridge",
+    "hap",
+    "leax",
+    "thermostat",
+    "hvac",
+    "rs485",
+    "tcp"
+  ],
+  "author": {
+    "name": "xiexiaodi",
+    "email": "2829604445@qq.com"
+  },
+  "homepage": "https://github.com/xiexiaodi/homebridge-leax-thermo#readme",
+  "bugs": {
+    "url": "https://github.com/xiexiaodi/homebridge-leax-thermo/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiexiaodi/homebridge-leax-thermo.git"
+  },
+  "engines": {
+    "node": ">=18",
+    "homebridge": ">=1.6.0"
+  },
+  "license": "MIT",
+  "files": [
+    "index.js",
+    "lib",
+    "config.schema.json",
+    "README.md",
+    "LICENSE",
+    "assets"
+  ],
+  "funding": [],
+  "dependencies": {}
+}

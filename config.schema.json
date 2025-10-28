@@ -1,0 +1,86 @@
+{
+  "pluginAlias": "LeaxThermoPlatform",
+  "pluginType": "platform",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "host": {
+        "title": "串口服务器 IP",
+        "type": "string",
+        "default": "192.168.8.206"
+      },
+      "port": {
+        "title": "TCP 端口",
+        "type": "integer",
+        "default": 23
+      },
+      "pollIntervalMs": {
+        "title": "轮询间隔 (毫秒)",
+        "type": "integer",
+        "default": 3000
+      },
+      "panels": {
+        "title": "LEAX 面板列表",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "title": "名称",
+              "type": "string"
+            },
+            "panelType": {
+              "title": "面板类型",
+              "type": "string",
+              "enum": [
+                "03",
+                "04",
+                "05"
+              ],
+              "oneOf": [
+                {
+                  "title": "6208U（03）",
+                  "const": "03"
+                },
+                {
+                  "title": "1008U（04）",
+                  "const": "04"
+                },
+                {
+                  "title": "1008UM（05）",
+                  "const": "05"
+                }
+              ],
+              "default": "05"
+            },
+            "panelIdHex": {
+              "title": "面板ID（十六进制，如 1E）",
+              "type": "string"
+            },
+            "hasFloorHeat": {
+              "title": "启用地暖控制（功能点07）",
+              "type": "boolean",
+              "default": true
+            },
+            "exposeFan": {
+              "title": "暴露风速为风扇服务（功能点04）",
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "required": [
+            "name",
+            "panelIdHex",
+            "panelType"
+          ]
+        },
+        "default": []
+      }
+    },
+    "required": [
+      "host",
+      "port",
+      "panels"
+    ]
+  }
+}
